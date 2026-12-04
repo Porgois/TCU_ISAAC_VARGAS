@@ -2,7 +2,11 @@
 
 [ext_resource type="Script" uid="uid://drvrbk7uhrr5m" path="res://scripts/uiScripts/resultScreen.gd" id="1_4gebg"]
 [ext_resource type="Theme" uid="uid://uoiby3l5h8v" path="res://themes/default_theme.tres" id="1_xbbp2"]
-[ext_resource type="PackedScene" uid="uid://bguexmf7cdabl" path="res://scenes/ui/generalButton.tscn" id="2_xbbp2"]
+[ext_resource type="Script" uid="uid://bkoeuv5l4ek8h" path="res://scripts/uiScripts/scrollContainer.gd" id="3_5pdfq"]
+[ext_resource type="Theme" uid="uid://c5kcfl1xw13oy" path="res://themes/alternate_theme.tres" id="4_cs63q"]
+[ext_resource type="Script" uid="uid://cims2j86e22sk" path="res://scripts/uiScripts/generalButton.gd" id="5_ofjpp"]
+[ext_resource type="AudioStream" uid="uid://b025tl4jby13w" path="res://audio/ui/button_hovered.wav" id="6_8n4os"]
+[ext_resource type="AudioStream" uid="uid://hqq5g867tfg4" path="res://audio/ui/button_clicked.wav" id="7_yk3y0"]
 
 [node name="ResultsScreen" type="Control" unique_id=96532472 node_paths=PackedStringArray("results_container")]
 layout_mode = 3
@@ -79,6 +83,7 @@ vertical_alignment = 1
 [node name="Results" type="ScrollContainer" parent="Margins/Root" unique_id=1811913013]
 custom_minimum_size = Vector2(400, 475)
 layout_mode = 2
+script = ExtResource("3_5pdfq")
 
 [node name="ResultsContainer" type="VBoxContainer" parent="Margins/Root/Results" unique_id=250922357]
 clip_contents = true
@@ -88,16 +93,38 @@ theme = ExtResource("1_xbbp2")
 theme_override_constants/separation = 25
 alignment = 1
 
-[node name="ContinueButton" parent="Margins/Root" unique_id=419576029 instance=ExtResource("2_xbbp2")]
+[node name="ContinueButton" type="Button" parent="Margins/Root" unique_id=362318287 node_paths=PackedStringArray("button_label")]
 custom_minimum_size = Vector2(150, 40)
 layout_mode = 2
 size_flags_horizontal = 6
-size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme = ExtResource("4_cs63q")
+script = ExtResource("5_ofjpp")
+hover_sound = ExtResource("6_8n4os")
+click_sound = ExtResource("7_yk3y0")
+button_label = NodePath("ButtonLabel")
 
-[node name="ButtonLabel" parent="Margins/Root/ContinueButton" index="0" unique_id=1101348109]
-text = "Continue
-"
+[node name="ButtonLabel" type="RichTextLabel" parent="Margins/Root/ContinueButton" unique_id=1101348109]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 11.0
+offset_right = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_xbbp2")
+theme_override_constants/shadow_outline_size = 2
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/normal_font_size = 24
+text = "Continue"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
 
+[connection signal="mouse_entered" from="Margins/Root/ContinueButton" to="Margins/Root/ContinueButton" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Margins/Root/ContinueButton" to="Margins/Root/ContinueButton" method="_on_mouse_exited"]
 [connection signal="pressed" from="Margins/Root/ContinueButton" to="." method="_on_continue_button_pressed"]
-
-[editable path="Margins/Root/ContinueButton"]

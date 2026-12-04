@@ -1,5 +1,7 @@
 ~ start
+do ExpressionGlobal.setEyeEmotion("happy")
 {{QuizManager.getDisplayedName()}}: Hello!
+do ExpressionGlobal.setEyeEmotion("neutral")
 {{QuizManager.getDisplayedName()}}: My name is {{QuizManager.current_teacher.getFullName()}}. It's a pleasure to meet you.
 do QuizManager.setDisplayedName(QuizManager.current_teacher.getFormalName())
 {{QuizManager.getDisplayedName()}}: Today's quiz will be "{{QuizManager.getQuizName()}}".
@@ -7,16 +9,24 @@ do QuizManager.setDisplayedName(QuizManager.current_teacher.getFormalName())
 do QuizManager.promptInput()
 {{QuizManager.getDisplayedName()}}: Nice to meet you {{QuizManager.user_name}}! Welcome to today's quiz.
 {{QuizManager.getDisplayedName()}}: I'll be asking you a few questions. Do your best!
-do QuizManager.startQuiz("res://csvImports/templates/ExampleQuiz.csv")
-do Global.resetExpression()
+do QuizManager.startQuiz(QuizManager.default_quiz_path)
 {{QuizManager.getDisplayedName()}}: Well done for finishing the quiz!
-{{QuizManager.getDisplayedName()}}: You scored {{QuizManager.score}} out of {{QuizManager.total}}!
+{{QuizManager.getDisplayedName()}}: You scored [color=yellow][wave amp=20 freq=5]{{QuizManager.score}}[/wave][/color] out of [color=yellow][wave amp=20 freq=5]{{QuizManager.total}}[/wave][/color]!
 {{QuizManager.getDisplayedName()}}: Here is a summary of your performance...
 do QuizManager.showResultsScreen()
+{{QuizManager.getDisplayedName()}}: Now, let's analyze the results...
+if QuizManager.determinePass()
+	do ExpressionGlobal.setEyeEmotion("happy")
+	{{QuizManager.getDisplayedName()}}: Congratulations! You passed the quiz!
+	do ExpressionGlobal.setEyeEmotion("neutral")
+else
+	{{QuizManager.getDisplayedName()}}: Hmmmm...
+	{{QuizManager.getDisplayedName()}}: Unfortunately you didn't pass the quiz...
+	{{QuizManager.getDisplayedName()}}: But don't worry, you can try again anytime
+	{{QuizManager.getDisplayedName()}}: Anyhow-
 {{QuizManager.getDisplayedName()}}: Here's your certificate...
 do QuizManager.showCompletionImage()
-{{QuizManager.getDisplayedName()}}: Thanks for participating. 
+{{QuizManager.getDisplayedName()}}: Thanks for participating.
 {{QuizManager.getDisplayedName()}}: I will see you soon!
-do QuizManager.resetValues()
 do QuizManager.goToMenu()
 => END

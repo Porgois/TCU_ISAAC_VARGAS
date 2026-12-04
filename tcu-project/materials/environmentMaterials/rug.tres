@@ -1,0 +1,31 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cj58hjq0cvei3"]
+
+[ext_resource type="Texture2D" uid="uid://ccqr5sbym7gd1" path="res://models/environments/classrooms/rug texture.png" id="1_tcdhj"]
+[ext_resource type="Texture2D" uid="uid://oq01xdepqesm" path="res://textures/Environments/extraDetail/wood_planks_palette_less_displacement.png" id="2_cqey6"]
+[ext_resource type="Shader" uid="uid://bydm6mkv6eay8" path="res://shaders/outline.gdshader" id="3_txkqt"]
+[ext_resource type="Texture2D" uid="uid://dvfqljy514gm1" path="res://textures/Environments/extraDetail/wood_planks_palette_less_normal.png" id="4_jiesp"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_my7ow"]
+render_priority = 0
+shader = ExtResource("3_txkqt")
+shader_parameter/shadows_enabled = false
+shader_parameter/highlights_enabled = false
+shader_parameter/shadow_strength = 0.999999977648
+shader_parameter/highlight_strength = 0.999999977648
+shader_parameter/highlight_color = Color(0.20511743, 0.20511743, 0.20511743, 1)
+shader_parameter/shadow_color = Color(0.25490198, 0.11372549, 0.19215687, 1)
+
+[resource]
+next_pass = SubResource("ShaderMaterial_my7ow")
+transparency = 1
+cull_mode = 2
+diffuse_mode = 3
+specular_mode = 2
+albedo_color = Color(0, 1, 1, 1)
+albedo_texture = ExtResource("1_tcdhj")
+metallic_specular = 0.0
+normal_texture = ExtResource("4_jiesp")
+heightmap_enabled = true
+heightmap_scale = -0.678
+heightmap_texture = ExtResource("2_cqey6")
+texture_filter = 0

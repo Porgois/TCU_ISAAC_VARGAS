@@ -288,12 +288,13 @@ xfade_time = 0.2
 switch_mode = 1
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_fnged"]
-xfade_time = 0.1
+xfade_time = 1.2
+break_loop_at_end = true
 switch_mode = 2
 advance_mode = 2
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_s5s46"]
-xfade_time = 0.1
+xfade_time = 0.2
 switch_mode = 1
 advance_mode = 2
 advance_condition = &"to_neutral"
@@ -320,11 +321,28 @@ states/Body_neutral/position = Vector2(948, 431)
 states/End/position = Vector2(1427, 219)
 states/Start/position = Vector2(708, 431)
 transitions = ["Start", "Body_neutral", SubResource("AnimationNodeStateMachineTransition_15xhf"), "Body_neutral", "Body_angry", SubResource("AnimationNodeStateMachineTransition_12ttu"), "Body_angry", "BodyAnimations_angry_loop", SubResource("AnimationNodeStateMachineTransition_fnged"), "BodyAnimations_angry_loop", "Body_neutral", SubResource("AnimationNodeStateMachineTransition_s5s46"), "Body_neutral", "Body_happy", SubResource("AnimationNodeStateMachineTransition_jdft6"), "Body_happy", "Body_neutral", SubResource("AnimationNodeStateMachineTransition_lx2m1")]
-graph_offset = Vector2(222, 175)
+graph_offset = Vector2(201, 18)
 
 [node name="CharacterLarry" type="Node3D" unique_id=798968730]
 script = ExtResource("1_u6mbg")
 teacher_resource = ExtResource("2_my7ow")
+
+[node name="CharacterBeaver" parent="." unique_id=2009510036 instance=ExtResource("10_my7ow")]
+
+[node name="Skeleton3D" parent="CharacterBeaver/BeaverModel/Armature" parent_id_path=PackedInt32Array(2009510036, 1850739880) index="0" unique_id=1154224396]
+bones/0/rotation = Quaternion(-0.02803445, 0, 0, 0.999607)
+bones/0/scale = Vector3(1, 0.98325837, 0.99996394)
+bones/3/rotation = Quaternion(-2.7579035e-09, 8.715502e-09, 0.30169266, 0.95340526)
+bones/5/rotation = Quaternion(-2.7579035e-09, -8.715502e-09, -0.30169266, 0.95340526)
+bones/10/rotation = Quaternion(0.017661149, 0.017661095, 0.7068862, 0.70688623)
+bones/11/rotation = Quaternion(0.036422417, 0.018986678, -0.47695246, 0.87796885)
+bones/12/rotation = Quaternion(-0.027449068, 0.0014541587, 0.0675952, 0.9973341)
+bones/13/rotation = Quaternion(0.017661149, -0.017661095, -0.7068862, 0.70688623)
+bones/14/rotation = Quaternion(0.04216533, 0.05918522, 0.46469808, 0.88248223)
+bones/15/rotation = Quaternion(-0.027449066, -0.0014541635, -0.0675952, 0.9973341)
+
+[node name="AnimationPlayer" parent="CharacterBeaver/BeaverModel" parent_id_path=PackedInt32Array(2009510036, 1432589579) index="1" unique_id=746609870]
+autoplay = &""
 
 [node name="Pivot" type="Node3D" parent="." unique_id=106769391]
 transform = Transform3D(1, 0, 0, 0, 0.99315155, 0, 0, 0, 1, 0, 0, 0)
@@ -387,21 +405,6 @@ parameters/conditions/to_neutral = false
 
 [node name="BlinkTimer" type="Timer" parent="." unique_id=1172512283]
 autostart = true
-
-[node name="CharacterBeaver" parent="." unique_id=2009510036 instance=ExtResource("10_my7ow")]
-
-[node name="Skeleton3D" parent="CharacterBeaver/BeaverModel/Armature" parent_id_path=PackedInt32Array(2009510036, 1850739880) index="0" unique_id=1154224396]
-bones/0/rotation = Quaternion(-0.028728371, 0, 0, 0.9995873)
-bones/0/scale = Vector3(1, 0.9844421, 0.9999665)
-bones/10/rotation = Quaternion(0.017661149, 0.017661095, 0.7068862, 0.70688623)
-bones/11/rotation = Quaternion(0.03646803, 0.018901102, -0.47788554, 0.8774613)
-bones/12/rotation = Quaternion(-0.027449068, 0.0014541587, 0.0675952, 0.9973341)
-bones/13/rotation = Quaternion(0.017661149, -0.017661095, -0.7068862, 0.70688623)
-bones/14/rotation = Quaternion(0.04211265, 0.05931152, 0.46598682, 0.8817965)
-bones/15/rotation = Quaternion(-0.027449066, -0.0014541635, -0.0675952, 0.9973341)
-
-[node name="AnimationPlayer" parent="CharacterBeaver/BeaverModel" parent_id_path=PackedInt32Array(2009510036, 1432589579) index="1" unique_id=746609870]
-autoplay = &""
 
 [connection signal="timeout" from="BlinkTimer" to="ExpressionHandler" method="_on_blink_timer_timeout"]
 

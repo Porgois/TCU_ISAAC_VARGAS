@@ -1,7 +1,6 @@
 extends CanvasLayer
 ## A basic dialogue balloon for use with Dialogue Manager.
 
-
 ## The dialogue resource
 @export var dialogue_resource: DialogueResource
 
@@ -19,6 +18,9 @@ extends CanvasLayer
 
 ## The action to use to skip typing the dialogue
 @export var skip_action: StringName = &"ui_cancel"
+
+## Panel container for dynamic cursor
+@export var panel_container : PanelContainer
 
 ## A sound player for voice lines (if they exist).
 @onready var audio_stream_player: AudioStreamPlayer = %AudioStreamPlayer
@@ -75,6 +77,8 @@ var mutation_cooldown: Timer = Timer.new()
 ## Indicator to show that player can progress dialogue.
 @onready var progress: Polygon2D = %Progress
 
+## Used to keep track of the dynamic cursor shape
+var _hand_shown: bool = false
 
 func _ready() -> void:
 	balloon.hide()
@@ -98,18 +102,23 @@ func _ready() -> void:
 			assert(false, DMConstants.get_error_message(DMConstants.ERR_MISSING_RESOURCE_FOR_AUTOSTART))
 		start()
 
-
 func _process(_delta: float) -> void:
 	if is_instance_valid(dialogue_line):
 		progress.visible = not dialogue_label.is_typing and dialogue_line.responses.size() == 0 and not dialogue_line.has_tag("voice")
-
+		_set_next_cursor(progress.visible)
 
 func _unhandled_input(_event: InputEvent) -> void:
 	# Only the balloon is allowed to handle input while it's showing
 	if will_block_other_input and visible:
 		get_viewport().set_input_as_handled()
 
-
+func _set_next_cursor(show_hand: bool) -> void:
+	if show_hand == _hand_shown:
+		return
+	_hand_shown = show_hand
+	panel_container.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND if show_hand else Control.CURSOR_ARROW
+	get_viewport().update_mouse_cursor_state() # refresh now, even if the mouse is still
+	
 func _notification(what: int) -> void:
 	## Detect a change of locale and update the current dialogue line to show the new language
 	if what == NOTIFICATION_TRANSLATION_CHANGED and _locale != TranslationServer.get_locale() and is_instance_valid(dialogue_label):
@@ -177,7 +186,6 @@ func apply_dialogue_line() -> void:
 		balloon.focus_mode = Control.FOCUS_ALL
 		balloon.grab_focus()
 
-
 ## Go to the next line
 func next(next_id: String) -> void:
 	if dialogue_resource == null:
@@ -185,6 +193,9 @@ func next(next_id: String) -> void:
 		# an externally-driven line already restored dialogue_resource to
 		# null). Safely ignore instead of crashing.
 		return
+	
+	## Play sound here
+	
 	dialogue_line = await dialogue_resource.get_next_dialogue_line(next_id, temporary_game_states)
 
 ## Called by QuizManager.start_quiz() to inject questions from a CSV-built resource.
@@ -198,7 +209,7 @@ func show_external_line(line: DialogueLine, external_resource: DialogueResource)
 	# Set line without triggering auto-apply, then await apply explicitly
 	dialogue_line = line
 	await apply_dialogue_line()
-
+	
 	is_external_line = false
 	var selected_response = await responses_menu.response_selected
 
@@ -216,6 +227,11 @@ func show_external_text_line(line: DialogueLine, external_resource: DialogueReso
 	# Explicitly await so text fully types out before waiting for the click
 	await apply_dialogue_line()
 	await _on_player_advanced
+	
+	# Go back to neutral upon reading a new line
+	if ExpressionGlobal.expression_handler != null:
+		ExpressionGlobal.expression_handler.resetToNeutral()
+	
 	is_waiting_for_input = false
 	is_external_line = false
 	responses_menu.response_selected.connect(_on_responses_menu_response_selected)
@@ -267,7 +283,6 @@ func _on_balloon_gui_input(event: InputEvent) -> void:
 			_on_player_advanced.emit()
 		if not was_external_line:
 			next(dialogue_line.next_id)
-
 
 func _on_responses_menu_response_selected(response: DialogueResponse) -> void:
 	next(response.next_id)

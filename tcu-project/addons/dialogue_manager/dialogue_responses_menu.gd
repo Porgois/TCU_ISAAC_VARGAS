@@ -26,7 +26,7 @@ signal response_selected(response: Control)
 @export var hide_failed_responses: bool = false
 
 ## Custom Button
-var button_scene = preload("res://scenes/ui/generalButton.tscn")
+var button_scene = preload("res://scenes/ui/generalAlternateButton.tscn")
 
 ## The list of dialogue responses.
 var responses: Array = []:

@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://27y4bmongq42" path="res://scenes/ui/customQuestion/questionTypeSelector.tscn" id="1_t0wcq"]
 [ext_resource type="PackedScene" uid="uid://bguexmf7cdabl" path="res://scenes/ui/generalButton.tscn" id="2_b6tmi"]
 [ext_resource type="Theme" uid="uid://uoiby3l5h8v" path="res://themes/default_theme.tres" id="2_iudgs"]
+[ext_resource type="StyleBox" uid="uid://c5j5om8vfddfa" path="res://themes/styleBox/style_box_button_normal.tres" id="5_qcssb"]
+[ext_resource type="StyleBox" uid="uid://elf4tadal66n" path="res://themes/styleBox/style_box_button_hover.tres" id="7_ytwjc"]
 
 [node name="CustomQuestionItem" type="MarginContainer" unique_id=912511112 node_paths=PackedStringArray("question_type_selector", "question_number_label", "question_preview_label")]
 anchors_preset = 10
@@ -65,6 +67,8 @@ layout_mode = 2
 [node name="EditButton" parent="MarginContainer/QuestionHolder/ButtonsContainer" unique_id=362318287 instance=ExtResource("2_b6tmi")]
 layout_mode = 2
 size_flags_horizontal = 1
+theme_override_styles/normal = ExtResource("5_qcssb")
+theme_override_styles/hover = ExtResource("7_ytwjc")
 
 [node name="ButtonLabel" parent="MarginContainer/QuestionHolder/ButtonsContainer/EditButton" index="0" unique_id=1101348109]
 text = "Edit
@@ -73,6 +77,8 @@ text = "Edit
 [node name="DeleteButton" parent="MarginContainer/QuestionHolder/ButtonsContainer" unique_id=1415411737 instance=ExtResource("2_b6tmi")]
 layout_mode = 2
 size_flags_horizontal = 1
+theme_override_styles/normal = ExtResource("5_qcssb")
+theme_override_styles/hover = ExtResource("7_ytwjc")
 
 [node name="ButtonLabel" parent="MarginContainer/QuestionHolder/ButtonsContainer/DeleteButton" index="0" unique_id=1101348109]
 text = "X

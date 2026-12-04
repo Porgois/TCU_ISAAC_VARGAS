@@ -1,0 +1,35 @@
+[gd_resource type="Theme" format=3 uid="uid://c5kcfl1xw13oy"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3w2px"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_js5dk"]
+bg_color = Color(0.20392157, 0.10980392, 0.15294118, 0.7647059)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.14901961, 0.07450981, 0.105882354, 0.84313726)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2p8m4"]
+bg_color = Color(0.20392157, 0.10980392, 0.15294118, 0.64705884)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kbgvy"]
+bg_color = Color(0.20392157, 0.10980392, 0.15294118, 0.88235295)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[resource]
+Button/styles/focus = SubResource("StyleBoxEmpty_3w2px")
+Button/styles/hover = SubResource("StyleBoxFlat_js5dk")
+Button/styles/normal = SubResource("StyleBoxFlat_2p8m4")
+Button/styles/pressed = SubResource("StyleBoxFlat_kbgvy")

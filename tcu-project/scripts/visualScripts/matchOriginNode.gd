@@ -9,6 +9,9 @@ signal link_state_changed(node: MatchOriginNode)
 @export var node_text : RichTextLabel = null
 @export var node_number : int = 1
 
+@export var hover_sound : AudioStream
+@export var click_sound : AudioStream
+
 var mouse_follow_line_scene : PackedScene = preload("res://scenes/ui/matchUI/generalMouseFollowLine.tscn")
 var node_active : bool = false
 var current_mouse_line : MouseFollowLine = null
@@ -68,9 +71,20 @@ func _input(event: InputEvent) -> void:
 			eraseMouseFollowLine()
 			node_active = false
 
+func playAudio(hover : bool = true):
+	AudioManager.play(hover_sound if hover else click_sound, hover)
+
+#region SIGNALS
+
 func _on_clickable_area_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT:
 			if event.pressed and not linked:
+				playAudio(false)
 				drawMouseFollowLine()
 				node_active = true
+				
+func _on_clickable_area_mouse_entered() -> void:
+	playAudio(true)
+
+#endregion

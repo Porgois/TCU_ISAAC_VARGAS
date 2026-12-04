@@ -1,0 +1,29 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b8hyfu8esqeb0"]
+
+[ext_resource type="Texture2D" uid="uid://b01hineieabsd" path="res://textures/Environments/classroom_01_wood_planks_palette.png" id="1_1fgrb"]
+[ext_resource type="Shader" uid="uid://bydm6mkv6eay8" path="res://shaders/outline.gdshader" id="2_fkkaa"]
+[ext_resource type="Texture2D" uid="uid://c83t5redhkois" path="res://textures/Environments/extraDetail/wood_planks_palette_displacement.png" id="2_mdxa4"]
+[ext_resource type="Texture2D" uid="uid://cv34boq65g6va" path="res://textures/Environments/extraDetail/wood_planks_palette_normal.png" id="4_s3edj"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_my7ow"]
+render_priority = 0
+shader = ExtResource("2_fkkaa")
+shader_parameter/shadows_enabled = true
+shader_parameter/highlights_enabled = false
+shader_parameter/shadow_strength = 0.999999977648
+shader_parameter/highlight_strength = 0.999999977648
+shader_parameter/highlight_color = Color(1, 1, 1, 1)
+shader_parameter/shadow_color = Color(0.25490198, 0.11372549, 0.19215687, 1)
+
+[resource]
+next_pass = SubResource("ShaderMaterial_my7ow")
+cull_mode = 2
+diffuse_mode = 3
+specular_mode = 2
+albedo_texture = ExtResource("1_1fgrb")
+metallic_specular = 0.0
+normal_enabled = true
+normal_scale = -16.0
+normal_texture = ExtResource("4_s3edj")
+heightmap_texture = ExtResource("2_mdxa4")
+texture_filter = 0

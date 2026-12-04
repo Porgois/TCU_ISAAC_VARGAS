@@ -13,13 +13,15 @@ func _ready() -> void:
 	var quiz_ui = quiz_ui_scene.instantiate()
 	self.add_child(quiz_ui)
 	
-	# Setup voice reader to interpret characters
-	Global.voice_reader.setupVoiceReader()
+	setupVoices()
+
+func setupVoices():
+	CharacterVoice.setVoice(QuizManager.current_teacher.teacher_resource.voice_pitch)
+	PlayerVoice.setVoice(PlayerVoice.default_pitch, 0.6)
 
 # Spawns random teacher inside a random classroom
 func setup():
 	var teacher : Teacher = game_randomizer.getRandomTeacher()
-	print("Teacher name: ", teacher.name)
 	var classroom : Classroom = game_randomizer.getRandomClassroom()
 	parent_node.add_child(classroom)
 	

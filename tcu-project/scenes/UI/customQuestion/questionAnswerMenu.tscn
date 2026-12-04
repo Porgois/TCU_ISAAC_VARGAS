@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://br4fbq4aag8ps"]
 
 [ext_resource type="Script" uid="uid://bugaiq033ixi6" path="res://scripts/menuScripts/questionAnswerInputMenu.gd" id="1_eeqbe"]
+[ext_resource type="Script" uid="uid://bkoeuv5l4ek8h" path="res://scripts/uiScripts/scrollContainer.gd" id="3_eeqbe"]
 [ext_resource type="Theme" uid="uid://uoiby3l5h8v" path="res://themes/default_theme.tres" id="3_hf4uu"]
 
 [node name="QuestionAnswerMenu" type="VBoxContainer" unique_id=597196138 node_paths=PackedStringArray("question_answer_container")]
@@ -19,6 +20,7 @@ size_flags_vertical = 3
 theme = ExtResource("3_hf4uu")
 theme_override_constants/scrollbar_h_separation = 20
 theme_override_constants/scrollbar_v_separation = 20
+script = ExtResource("3_eeqbe")
 
 [node name="Padding" type="MarginContainer" parent="ScrollContainer" unique_id=1652331644]
 layout_mode = 2

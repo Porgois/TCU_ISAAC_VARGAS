@@ -4,11 +4,8 @@ extends Node3D
 @export var teacher_resource : TeacherResource
 
 func _ready() -> void:
+	# Set relevant values
 	QuizManager.setTeacher(self)
-
-	# Set tutorial dialogue if it exists (selected from menu)
-	if QuizManager.current_teacher_dialogue != null:
-		setDialogue(QuizManager.current_teacher_dialogue)
 
 func getName() -> String:
 	return teacher_resource.teacher_name
@@ -45,6 +42,14 @@ func getDialogue() -> DialogueResource:
 	
 	if teacher_resource.teacher_dialogue != null:
 		result = teacher_resource.teacher_dialogue
+	
+	return result
+
+func getTutorialDialogue() -> DialogueResource:
+	var result : DialogueResource = null
+	
+	if teacher_resource.tutorial_dialogue != null:
+		result = teacher_resource.tutorial_dialogue
 	
 	return result
 

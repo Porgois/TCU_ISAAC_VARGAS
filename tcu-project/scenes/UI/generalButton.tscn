@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cims2j86e22sk" path="res://scripts/uiScripts/generalButton.gd" id="1_paso4"]
 [ext_resource type="Theme" uid="uid://uoiby3l5h8v" path="res://themes/default_theme.tres" id="2_lnyq6"]
+[ext_resource type="AudioStream" uid="uid://b025tl4jby13w" path="res://audio/ui/button_hovered.wav" id="3_doyol"]
+[ext_resource type="AudioStream" uid="uid://hqq5g867tfg4" path="res://audio/ui/button_clicked.wav" id="4_dd1th"]
 
 [node name="Button" type="Button" unique_id=362318287 node_paths=PackedStringArray("button_label")]
 custom_minimum_size = Vector2(75, 40)
@@ -10,8 +12,11 @@ offset_top = 1.0
 offset_right = 175.0
 offset_bottom = 41.0
 size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
 theme = ExtResource("2_lnyq6")
 script = ExtResource("1_paso4")
+hover_sound = ExtResource("3_doyol")
+click_sound = ExtResource("4_dd1th")
 button_label = NodePath("ButtonLabel")
 
 [node name="ButtonLabel" type="RichTextLabel" parent="." unique_id=1101348109]
@@ -34,3 +39,7 @@ fit_content = true
 scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="pressed" from="." to="." method="_on_pressed"]

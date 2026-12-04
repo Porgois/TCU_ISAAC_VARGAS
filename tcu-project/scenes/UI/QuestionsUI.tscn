@@ -30,6 +30,7 @@
 [ext_resource type="AudioStream" uid="uid://btnxsyphushm6" path="res://audio/voice/default_animalese/sound25.wav" id="28_f5ae7"]
 [ext_resource type="AudioStream" uid="uid://d24dflert3ggl" path="res://audio/voice/default_animalese/sound26.wav" id="29_286m5"]
 [ext_resource type="AudioStream" uid="uid://bsteu2dqc7gm3" path="res://audio/voice/default_animalese/sound30.wav" id="30_mdba6"]
+[ext_resource type="AudioStream" uid="uid://ufyaasrwgko3" path="res://audio/voice/default_animalese/punctuation.wav" id="31_xbguw"]
 
 [node name="QuizUI" type="CanvasLayer" unique_id=668498225]
 
@@ -45,10 +46,9 @@ grow_vertical = 2
 script = ExtResource("1_fy4c5")
 quiz_canvas_layer = NodePath("..")
 
-[node name="CharacterInterpreter" type="Node" parent="." unique_id=1410515159 node_paths=PackedStringArray("voice_reader")]
+[node name="CharacterInterpreter" type="Node" parent="." unique_id=1410515159]
 script = ExtResource("2_h320r")
-voice_reader = NodePath("../VoiceReader")
 
 [node name="VoiceReader" type="Node" parent="." unique_id=1644470853]
 script = ExtResource("3_t06i4")
-audio_character_array = Array[AudioStream]([ExtResource("4_beld4"), ExtResource("5_mdba6"), ExtResource("6_xbguw"), ExtResource("7_rajpt"), ExtResource("8_4bgwq"), ExtResource("9_x3ies"), ExtResource("10_jyer2"), ExtResource("11_dd7vc"), ExtResource("12_l84ib"), ExtResource("13_6fgn3"), ExtResource("14_rkt3p"), ExtResource("15_oexe6"), ExtResource("16_a3ioq"), ExtResource("17_1m3ck"), ExtResource("18_3p3hu"), ExtResource("19_jbwqg"), ExtResource("20_4bgst"), ExtResource("21_0440c"), ExtResource("22_uj0mi"), ExtResource("23_3acp5"), ExtResource("24_ey0kp"), ExtResource("25_0r7o7"), ExtResource("26_wubrk"), ExtResource("27_nqetf"), ExtResource("28_f5ae7"), ExtResource("29_286m5"), ExtResource("30_mdba6")])
+audio_character_array = Array[AudioStream]([ExtResource("4_beld4"), ExtResource("5_mdba6"), ExtResource("6_xbguw"), ExtResource("7_rajpt"), ExtResource("8_4bgwq"), ExtResource("9_x3ies"), ExtResource("10_jyer2"), ExtResource("11_dd7vc"), ExtResource("12_l84ib"), ExtResource("13_6fgn3"), ExtResource("14_rkt3p"), ExtResource("15_oexe6"), ExtResource("16_a3ioq"), ExtResource("17_1m3ck"), ExtResource("18_3p3hu"), ExtResource("19_jbwqg"), ExtResource("20_4bgst"), ExtResource("21_0440c"), ExtResource("22_uj0mi"), ExtResource("23_3acp5"), ExtResource("24_ey0kp"), ExtResource("25_0r7o7"), ExtResource("26_wubrk"), ExtResource("27_nqetf"), ExtResource("28_f5ae7"), ExtResource("29_286m5"), ExtResource("30_mdba6"), ExtResource("31_xbguw")])

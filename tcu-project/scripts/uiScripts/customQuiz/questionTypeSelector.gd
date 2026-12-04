@@ -45,6 +45,9 @@ func disableOptionButton():
 	option_button.disabled = true
 	option_button.add_theme_constant_override("arrow_margin", 0)
 	option_button.add_theme_icon_override("arrow", ImageTexture.new())
+	
+	# Set filter to mouse ignore so that it doesnt trigger the pointing hand mouse
+	option_button.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 #region SIGNALS
 

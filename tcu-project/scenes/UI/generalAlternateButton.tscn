@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://qwv01kadf1id"]
+
+[ext_resource type="Theme" uid="uid://c5kcfl1xw13oy" path="res://themes/alternate_theme.tres" id="1_3w2px"]
+[ext_resource type="Theme" uid="uid://uoiby3l5h8v" path="res://themes/default_theme.tres" id="1_c352k"]
+[ext_resource type="Script" uid="uid://cims2j86e22sk" path="res://scripts/uiScripts/generalButton.gd" id="2_3w2px"]
+[ext_resource type="AudioStream" uid="uid://b025tl4jby13w" path="res://audio/ui/button_hovered.wav" id="4_3vlu7"]
+[ext_resource type="AudioStream" uid="uid://hqq5g867tfg4" path="res://audio/ui/button_clicked.wav" id="5_hhrap"]
+
+[node name="Button" type="Button" unique_id=362318287 node_paths=PackedStringArray("button_label")]
+custom_minimum_size = Vector2(75, 40)
+offset_left = 10.0
+offset_top = 1.0
+offset_right = 175.0
+offset_bottom = 41.0
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme = ExtResource("1_3w2px")
+script = ExtResource("2_3w2px")
+hover_sound = ExtResource("4_3vlu7")
+click_sound = ExtResource("5_hhrap")
+button_label = NodePath("ButtonLabel")
+
+[node name="ButtonLabel" type="RichTextLabel" parent="." unique_id=1101348109]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 11.0
+offset_right = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_c352k")
+theme_override_constants/shadow_outline_size = 2
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/normal_font_size = 24
+text = "Label"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

@@ -5,7 +5,7 @@ extends Control
 var custom_quiz_item_scene : PackedScene = preload("res://scenes/ui/customQuestion/questionItems/customQuizItem.tscn")
 
 func _ready() -> void:
-	addItemPerFile(QuizSession.CUSTOM_QUIZ_PATH)
+	addItemPerFile(QuizSession.getCustomQuizPath())
 
 #region BASICS
 
@@ -57,7 +57,7 @@ func addNewQuizItem():
 #region SIGNALS
 
 func _on_back_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/menus/MainMenu.tscn")
+	TransitionManager.change_scene("res://scenes/Menus/MainMenu.tscn", Global.default_transition_wait_time)
 
 func _on_new_quiz_pressed() -> void:
 	addNewQuizItem()

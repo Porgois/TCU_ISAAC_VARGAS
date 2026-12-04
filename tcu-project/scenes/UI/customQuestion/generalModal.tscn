@@ -4,6 +4,11 @@
 [ext_resource type="Theme" uid="uid://uoiby3l5h8v" path="res://themes/default_theme.tres" id="2_a81qr"]
 [ext_resource type="Script" uid="uid://cims2j86e22sk" path="res://scripts/uiScripts/generalButton.gd" id="3_m2iav"]
 [ext_resource type="StyleBox" uid="uid://37y4uxpv7nuu" path="res://themes/default_style_box_line.tres" id="3_siadc"]
+[ext_resource type="StyleBox" uid="uid://c5j5om8vfddfa" path="res://themes/styleBox/style_box_button_normal.tres" id="4_eusgv"]
+[ext_resource type="StyleBox" uid="uid://elf4tadal66n" path="res://themes/styleBox/style_box_button_hover.tres" id="5_bcslw"]
+[ext_resource type="StyleBox" uid="uid://d2swl25a77lky" path="res://themes/styleBox/style_box_button_pressed.tres" id="5_s25pq"]
+[ext_resource type="AudioStream" uid="uid://b025tl4jby13w" path="res://audio/ui/button_hovered.wav" id="8_i08ce"]
+[ext_resource type="AudioStream" uid="uid://hqq5g867tfg4" path="res://audio/ui/button_clicked.wav" id="9_rjaur"]
 
 [node name="ModalOverlay" type="Control" unique_id=866828715 node_paths=PackedStringArray("modal_title", "question_item_container")]
 layout_mode = 3
@@ -26,7 +31,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.14117648, 0.08235294, 0.15294118, 1)
+color = Color(0.21176471, 0.11372549, 0.15686275, 1)
 
 [node name="Root" type="MarginContainer" parent="." unique_id=1893425694]
 layout_mode = 1
@@ -73,13 +78,19 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/separation = 45
 
-[node name="SaveButton" type="Button" parent="Root/Organizer/Buttons" unique_id=362318287 node_paths=PackedStringArray("button_label")]
+[node name="SaveButton" type="Button" parent="Root/Organizer/Buttons" unique_id=362318287 node_paths=PackedStringArray("button_label", "hover_audio_player", "click_audio_player")]
 custom_minimum_size = Vector2(150, 35)
 layout_mode = 2
 size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
 theme = ExtResource("2_a81qr")
+theme_override_styles/normal = ExtResource("4_eusgv")
+theme_override_styles/pressed = ExtResource("5_s25pq")
+theme_override_styles/hover = ExtResource("5_bcslw")
 script = ExtResource("3_m2iav")
 button_label = NodePath("ButtonLabel")
+hover_audio_player = NodePath("ButtonHoverAudio")
+click_audio_player = NodePath("ButtonClickAudio")
 
 [node name="ButtonLabel" type="RichTextLabel" parent="Root/Organizer/Buttons/SaveButton" unique_id=1101348109]
 layout_mode = 1
@@ -102,13 +113,29 @@ scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="CancelButton" type="Button" parent="Root/Organizer/Buttons" unique_id=984492716 node_paths=PackedStringArray("button_label")]
+[node name="ButtonHoverAudio" type="AudioStreamPlayer" parent="Root/Organizer/Buttons/SaveButton" unique_id=476963732]
+stream = ExtResource("8_i08ce")
+volume_db = -10.0
+pitch_scale = 0.9
+
+[node name="ButtonClickAudio" type="AudioStreamPlayer" parent="Root/Organizer/Buttons/SaveButton" unique_id=1279712432]
+stream = ExtResource("9_rjaur")
+volume_db = -8.0
+pitch_scale = 0.9
+
+[node name="CancelButton" type="Button" parent="Root/Organizer/Buttons" unique_id=984492716 node_paths=PackedStringArray("button_label", "hover_audio_player", "click_audio_player")]
 custom_minimum_size = Vector2(150, 35)
 layout_mode = 2
 size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
 theme = ExtResource("2_a81qr")
+theme_override_styles/normal = ExtResource("4_eusgv")
+theme_override_styles/pressed = ExtResource("5_s25pq")
+theme_override_styles/hover = ExtResource("5_bcslw")
 script = ExtResource("3_m2iav")
 button_label = NodePath("ButtonLabel")
+hover_audio_player = NodePath("ButtonHoverAudio")
+click_audio_player = NodePath("ButtonClickAudio")
 
 [node name="ButtonLabel" type="RichTextLabel" parent="Root/Organizer/Buttons/CancelButton" unique_id=1503869456]
 layout_mode = 1
@@ -130,6 +157,16 @@ fit_content = true
 scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="ButtonHoverAudio" type="AudioStreamPlayer" parent="Root/Organizer/Buttons/CancelButton" unique_id=1971410062]
+stream = ExtResource("8_i08ce")
+volume_db = -10.0
+pitch_scale = 0.9
+
+[node name="ButtonClickAudio" type="AudioStreamPlayer" parent="Root/Organizer/Buttons/CancelButton" unique_id=1833042589]
+stream = ExtResource("9_rjaur")
+volume_db = -8.0
+pitch_scale = 0.9
 
 [connection signal="pressed" from="Root/Organizer/Buttons/SaveButton" to="." method="_on_save_button_pressed"]
 [connection signal="pressed" from="Root/Organizer/Buttons/CancelButton" to="." method="_on_cancel_button_pressed"]

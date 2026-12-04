@@ -9,4 +9,13 @@ extends HBoxContainer
 func setTextValues(question : Question = null):
 	self.type_text.text = str(question.Type.keys()[question.type]).to_upper()
 	self.question_text.text = question.question
-	self.correct_text.text = str(question.was_answered_correctly)
+	self.correct_text.text = formatCorrectTextValue(question.was_answered_correctly)
+
+func formatCorrectTextValue(value : bool = false) -> String:
+	var text : String = ""
+	if value:
+		text = "✓"
+	else:
+		text = "✗"
+	
+	return text

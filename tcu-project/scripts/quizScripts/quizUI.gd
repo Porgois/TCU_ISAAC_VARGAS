@@ -5,10 +5,21 @@ extends Control
 
 func _ready() -> void:
 	Global.setQuizUiContainer(quiz_canvas_layer)
+	setup()
+
+func setup():
+	await TransitionManager.transition_completed
 	
+	# Setup dialogue
+	var selected_dialogue : DialogueResource = null
+	if TeacherGlobal.tutorial_selected:
+		selected_dialogue = QuizManager.current_teacher.getTutorialDialogue()
+	else:
+		selected_dialogue = QuizManager.current_teacher.getDialogue()
+	
+	# Setup general values
 	if QuizManager.current_teacher:
-		var dialogue = QuizManager.current_teacher.teacher_resource.teacher_dialogue
-		var balloon = DialogueManager.show_dialogue_balloon(dialogue, "start")
+		var balloon = DialogueManager.show_dialogue_balloon(selected_dialogue, "start")
 		QuizManager.active_balloon = balloon
 	else:
 		printerr("[QUIZ UI] ERROR: Current teacher is empty!\n")

@@ -6,6 +6,7 @@
 [ext_resource type="Theme" uid="uid://uoiby3l5h8v" path="res://themes/default_theme.tres" id="3_cqi42"]
 [ext_resource type="StyleBox" uid="uid://mxucvbeoyk1q" path="res://themes/styleBox/new_style_box.tres" id="3_js5dk"]
 [ext_resource type="PackedScene" uid="uid://bguexmf7cdabl" path="res://scenes/ui/generalButton.tscn" id="5_cqi42"]
+[ext_resource type="Theme" uid="uid://c5kcfl1xw13oy" path="res://themes/alternate_theme.tres" id="7_vqoeg"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_spyqn"]
 bg_color = Color(0, 0, 0, 1)
@@ -102,9 +103,21 @@ _data = {
 &"progress": SubResource("Animation_qkmqt")
 }
 
-[node name="ExampleBalloon" type="CanvasLayer" unique_id=1434168376]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vqoeg"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.20392157, 0.10980392, 0.15294118, 0.7647059)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[node name="ExampleBalloon" type="CanvasLayer" unique_id=1434168376 node_paths=PackedStringArray("panel_container")]
 layer = 100
 script = ExtResource("1_36de5")
+panel_container = NodePath("Balloon/DialoguePanel/PanelContainer")
 
 [node name="Balloon" type="Control" parent="." unique_id=359403728]
 unique_name_in_owner = true
@@ -115,6 +128,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_qq3yp")
+metadata/_edit_use_anchors_ = true
 
 [node name="DialoguePanel" type="MarginContainer" parent="Balloon" unique_id=1011109179]
 custom_minimum_size = Vector2(0, 240)
@@ -130,7 +144,7 @@ grow_vertical = 0
 [node name="PanelContainer" type="PanelContainer" parent="Balloon/DialoguePanel" unique_id=810051587]
 clip_children = 2
 layout_mode = 2
-mouse_filter = 1
+mouse_filter = 2
 theme = ExtResource("3_cqi42")
 theme_override_styles/panel = ExtResource("3_js5dk")
 
@@ -151,9 +165,6 @@ layout_mode = 2
 mouse_filter = 1
 theme = ExtResource("3_cqi42")
 theme_override_colors/default_color = Color(0.87058824, 0.61960787, 0.25490198, 1)
-theme_override_colors/font_shadow_color = Color(0.20392157, 0.10980392, 0.15294118, 1)
-theme_override_constants/shadow_offset_x = 2
-theme_override_constants/shadow_offset_y = 2
 theme_override_font_sizes/normal_font_size = 30
 bbcode_enabled = true
 text = "Character"
@@ -167,9 +178,6 @@ layout_mode = 2
 size_flags_vertical = 3
 theme = ExtResource("3_cqi42")
 theme_override_colors/default_color = Color(0.9098039, 0.75686276, 0.4392157, 1)
-theme_override_colors/font_shadow_color = Color(0.25490198, 0.11372549, 0.19215687, 1)
-theme_override_constants/shadow_offset_x = 2
-theme_override_constants/shadow_offset_y = 2
 theme_override_font_sizes/normal_font_size = 30
 text = "Dialogue..."
 
@@ -211,6 +219,9 @@ script = ExtResource("3_72ixx")
 
 [node name="ResponseExample" parent="Balloon/ResponsesMenu" unique_id=419576029 instance=ExtResource("5_cqi42")]
 layout_mode = 2
+theme = ExtResource("7_vqoeg")
+theme_override_styles/normal = ExtResource("3_js5dk")
+theme_override_styles/hover = SubResource("StyleBoxFlat_vqoeg")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1116280512]
 unique_name_in_owner = true

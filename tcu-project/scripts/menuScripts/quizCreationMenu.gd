@@ -6,7 +6,7 @@ extends Control
 @export var creator_container : VBoxContainer = null
 @export var quiz_name_text : LineEdit = null
 
-var default_custom_quiz_path : String = QuizSession.CUSTOM_QUIZ_PATH
+var default_custom_quiz_path : String = QuizSession.getCustomQuizPath()
 var custom_question_item_scene : PackedScene = preload("res://scenes/ui/customQuestion/questionItems/customQuestionItem.tscn")
 var custom_quizzes_menu_scene_path : String  = "res://scenes/menus/customQuizzesMenu.tscn"
 
@@ -51,6 +51,7 @@ func saveQuiz():
 	# Rebuild from the items so edits overwrite, deletes are respected, and order matches the UI
 	setQuizQuestions(collectQuestionsFromItems())
 	
+	default_custom_quiz_path = QuizSession.getCustomQuizPath() # Ensures the folder exists
 	var file_name : String = current_quiz.quiz_name.validate_filename() + ".csv"
 	var full_path : String = default_custom_quiz_path.path_join(file_name)
 	

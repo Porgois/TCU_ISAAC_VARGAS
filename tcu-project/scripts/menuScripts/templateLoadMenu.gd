@@ -7,7 +7,7 @@ extends Control
 
 const TEMPLATES_PATH: String = "res://csvImports/templates/"
 const COLOR_NORMAL: Color = Color("e8c170")
-const COLOR_DIM: Color = Color("505057ff")
+const COLOR_DIM: Color = Color("dbb25ab7")
 
 var general_button_scene: PackedScene = preload("res://scenes/ui/generalButton.tscn")
 var grade_group: ButtonGroup = ButtonGroup.new()
@@ -78,7 +78,6 @@ func makeToggleButton(text: String, group: ButtonGroup, variation: StringName, a
 	button.button_group = group
 	button.theme_type_variation = variation
 	setLabelColor(button, COLOR_NORMAL)
-	
 
 	return button
 
@@ -123,14 +122,19 @@ func showGrade(grade: String) -> void:
 	var files: Array[String] = sortNatural(getFilesInFolder(folder, "csv"))
 	
 	if files.is_empty():
-		var empty := Label.new()
-		empty.text = "No quizzes for this grade yet"
-		empty.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		options_container.add_child(empty)
+		createQuizWarningLabel()
 		return
 	
 	for file_name in files:
 		createFileButton(folder + file_name, file_name)
+
+func createQuizWarningLabel():
+	var empty := RichTextLabel.new()
+	empty.custom_minimum_size = Vector2(300, 100) # Custom size
+	empty.add_theme_font_size_override("normal_font_size", 22)
+	empty.text = "No quizzes for this grade yet"
+	empty.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	options_container.add_child(empty)
 
 func createFileButton(full_path: String, file_name: String) -> void:
 	var parts: Dictionary = parseUnitName(file_name)
@@ -158,7 +162,7 @@ func _on_load_pressed() -> void: # Connect LoadButton.pressed to this
 		file_reader.loadFile(selected_path, get_tree())
 
 func _on_back_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/Menus/MainMenu.tscn")
+	TransitionManager.change_scene("res://scenes/Menus/MainMenu.tscn", Global.default_transition_wait_time)
 
 func _on_browse_pressed() -> void:
 	browseFile()

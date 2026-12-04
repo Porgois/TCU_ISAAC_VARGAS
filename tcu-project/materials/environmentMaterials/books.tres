@@ -1,0 +1,27 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cf086ieygnsmp"]
+
+[ext_resource type="Texture2D" uid="uid://c83t5redhkois" path="res://textures/Environments/extraDetail/wood_planks_palette_displacement.png" id="2_864sv"]
+[ext_resource type="Shader" uid="uid://bydm6mkv6eay8" path="res://shaders/outline.gdshader" id="3_ls3ge"]
+[ext_resource type="Texture2D" uid="uid://db1xhmg6bos8h" path="res://models/environments/classrooms/books_book_collection.png" id="3_ne3dv"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ij86k"]
+render_priority = 0
+shader = ExtResource("3_ls3ge")
+shader_parameter/shadows_enabled = true
+shader_parameter/highlights_enabled = false
+shader_parameter/shadow_strength = 0.999999977648
+shader_parameter/highlight_strength = 0.999999977648
+shader_parameter/highlight_color = Color(1, 1, 1, 1)
+shader_parameter/shadow_color = Color(0.14509805, 0.22745098, 0.36862746, 1)
+
+[resource]
+next_pass = SubResource("ShaderMaterial_ij86k")
+cull_mode = 2
+diffuse_mode = 3
+specular_mode = 2
+albedo_texture = ExtResource("3_ne3dv")
+metallic_specular = 0.0
+normal_scale = 0.17
+normal_texture = ExtResource("3_ne3dv")
+heightmap_texture = ExtResource("2_864sv")
+texture_filter = 0

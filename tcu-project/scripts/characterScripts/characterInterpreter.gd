@@ -4,7 +4,8 @@ extends Node
 # Characters to be ignored by mouth movement
 const SILENT_CHARACTERS := [".", ",", "!", "?", "_", "\n", "\"", "'", " "]
 
-@export var voice_reader : VoiceReader = null
+# Characters that play punctuation sounds
+const PUNCTUATION_CHARACTERS := [".", ",", "!", "?", "_", "'"]
 var expression_handler : ExpressionHandler = null
 
 func _ready() -> void:
@@ -12,11 +13,14 @@ func _ready() -> void:
 	Global.setCharacterInterpreter(self)
 	
 	# Set expression handler
-	expression_handler = Global.expression_handler
+	expression_handler = ExpressionGlobal.expression_handler
 
 func processCharacter(character: String, _speed: float, _extra: bool):
-	# Voice
-	voice_reader.playCharacter(character)
+	# Voice sound effects
+	if character in PUNCTUATION_CHARACTERS:
+		CharacterVoice.playCharacter(character, true) # Punct
+	else:
+		CharacterVoice.playCharacter(character, false) # Process
 	
 	# Only move mouth if an actual letter or number is being read
 	if character.strip_edges() != "" and not character in SILENT_CHARACTERS:

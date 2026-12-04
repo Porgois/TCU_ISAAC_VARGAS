@@ -1,0 +1,23 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cts0vfykjnaf8"]
+
+[ext_resource type="Texture2D" uid="uid://cugluabcv1hoj" path="res://textures/Environments/classroom_01_coraline_book_edited.png" id="1_0yrvg"]
+[ext_resource type="Shader" uid="uid://bydm6mkv6eay8" path="res://shaders/outline.gdshader" id="2_0hsxu"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_my7ow"]
+render_priority = 0
+shader = ExtResource("2_0hsxu")
+shader_parameter/shadows_enabled = true
+shader_parameter/highlights_enabled = false
+shader_parameter/shadow_strength = 0.999999977648
+shader_parameter/highlight_strength = 0.999999977648
+shader_parameter/highlight_color = Color(1, 1, 1, 1)
+shader_parameter/shadow_color = Color(0.09019608, 0.1254902, 0.21960784, 1)
+
+[resource]
+next_pass = SubResource("ShaderMaterial_my7ow")
+cull_mode = 2
+diffuse_mode = 3
+specular_mode = 2
+albedo_texture = ExtResource("1_0yrvg")
+metallic_specular = 0.0
+texture_filter = 0

@@ -3,20 +3,11 @@
 [ext_resource type="StyleBox" uid="uid://dyvu075fdxj8u" path="res://themes/styleBox/style_box_normal.tres" id="1_het5a"]
 [ext_resource type="FontFile" uid="uid://dhhu4nxotg3d0" path="res://fonts/Pixellari.ttf" id="1_nwjvr"]
 [ext_resource type="StyleBox" uid="uid://ds4yr1aui10rp" path="res://themes/styleBox/style_box_hovered.tres" id="2_lkf7m"]
-[ext_resource type="StyleBox" uid="uid://b5jnp2v8y6n3f" path="res://themes/styleBox/style_box_pressed.tres" id="3_lkf7m"]
 [ext_resource type="StyleBox" uid="uid://mxucvbeoyk1q" path="res://themes/styleBox/new_style_box.tres" id="4_nwjvr"]
+[ext_resource type="StyleBox" uid="uid://elf4tadal66n" path="res://themes/styleBox/style_box_button_hover.tres" id="4_pvobe"]
+[ext_resource type="StyleBox" uid="uid://c5j5om8vfddfa" path="res://themes/styleBox/style_box_button_normal.tres" id="5_j1oap"]
 [ext_resource type="StyleBox" uid="uid://37y4uxpv7nuu" path="res://themes/default_style_box_line.tres" id="5_r3xux"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n85q8"]
-content_margin_left = 10.0
-content_margin_top = 10.0
-content_margin_right = 10.0
-content_margin_bottom = 10.0
-bg_color = Color(0.20392157, 0.10980392, 0.15294118, 0.88235295)
-corner_radius_top_left = 25
-corner_radius_top_right = 25
-corner_radius_bottom_right = 25
-corner_radius_bottom_left = 25
+[ext_resource type="StyleBox" uid="uid://d2swl25a77lky" path="res://themes/styleBox/style_box_button_pressed.tres" id="6_n85q8"]
 
 [sub_resource type="DPITexture" id="DPITexture_4775a"]
 _source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><path fill=\"#fff\" fill-opacity=\".75\" d=\"m1 3 2-2 5 5 5-5 2 2-5 5 5 5-2 2-5-5-5 5-2-2 5-5z\"/></svg>
@@ -45,7 +36,7 @@ corner_radius_bottom_right = 25
 corner_radius_bottom_left = 25
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fx2g0"]
-bg_color = Color(0.14117648, 0.08235294, 0.15294118, 1)
+bg_color = Color(0.21176471, 0.11372549, 0.15686275, 1)
 corner_radius_top_left = 30
 corner_radius_top_right = 30
 corner_radius_bottom_right = 30
@@ -187,9 +178,14 @@ Button/font_sizes/font_size = 30
 Button/fonts/font = ExtResource("1_nwjvr")
 Button/styles/disabled = ExtResource("1_het5a")
 Button/styles/focus = ExtResource("4_nwjvr")
-Button/styles/hover = SubResource("StyleBoxFlat_n85q8")
-Button/styles/normal = ExtResource("4_nwjvr")
-Button/styles/pressed = ExtResource("3_lkf7m")
+Button/styles/hover = ExtResource("4_pvobe")
+Button/styles/normal = ExtResource("5_j1oap")
+Button/styles/pressed = ExtResource("6_n85q8")
+CheckBox/colors/checkbox_checked_color = Color(0.9098039, 0.75686276, 0, 1)
+CheckBox/colors/checkbox_unchecked_color = Color(0.9098039, 0.75686276, 0.4392157, 1)
+CheckBox/colors/font_color = Color(0.9098039, 0.75686276, 0.4392157, 1)
+CheckBox/colors/font_outline_color = Color(0.9098039, 0.75686276, 0.4392157, 1)
+CheckBox/colors/icon_normal_color = Color(0.9098039, 0.75686276, 0.4392157, 1)
 HSeparator/styles/separator = ExtResource("5_r3xux")
 Label/colors/font_color = Color(1, 1, 1, 1)
 Label/colors/font_outline_color = Color(0, 0, 0, 1)
@@ -266,11 +262,12 @@ PopupMenu/styles/labeled_separator_right = SubResource("StyleBoxLine_rxt7e")
 PopupMenu/styles/panel = SubResource("StyleBoxFlat_x0lyq")
 PopupMenu/styles/separator = SubResource("StyleBoxLine_rxt7e")
 RichTextLabel/colors/default_color = Color(0.9098039, 0.75686276, 0.4392157, 1)
-RichTextLabel/colors/font_shadow_color = Color(0.25490198, 0.11372549, 0.19215687, 1)
-RichTextLabel/constants/shadow_offset_x = 2
-RichTextLabel/constants/shadow_offset_y = 2
+RichTextLabel/colors/font_shadow_color = Color(0.14117648, 0.08235294, 0.15294118, 1)
+RichTextLabel/constants/shadow_offset_x = 3
+RichTextLabel/constants/shadow_offset_y = 3
 RichTextLabel/fonts/normal_font = ExtResource("1_nwjvr")
 TextEdit/colors/font_color = Color(0.9098039, 0.75686276, 0.4392157, 1)
+TextEdit/colors/font_placeholder_color = Color(0.9098039, 0.75686276, 0.4392157, 1)
 TextEdit/styles/focus = SubResource("StyleBoxFlat_siadc")
 TextEdit/styles/normal = SubResource("StyleBoxFlat_nwjvr")
 VScrollBar/styles/grabber = SubResource("StyleBoxFlat_fosxa")

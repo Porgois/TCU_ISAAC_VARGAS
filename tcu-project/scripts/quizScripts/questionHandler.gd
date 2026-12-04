@@ -25,7 +25,7 @@ func configure(p_displayed_name: String, p_active_balloon, p_ui_container: Node,
 func handleQuestion(question: Question) -> QuestionResult:
 	# Go back to neutral reaction
 	print("Back to neutral!")
-	Global.expression_handler.triggerNeutralReaction()
+	ExpressionGlobal.expression_handler.triggerNeutralReaction()
 	
 	match question.type:
 		Question.Type.MC:
@@ -48,7 +48,11 @@ func handleMCQuestion(question: Question) -> QuestionResult:
 	lines.append("~ question")
 	lines.append(displayed_name + ": %s" % question.question.replace("\"", "'"))
 	
-	for option in question.options:
+	# Shuffle options duplicate
+	var question_options = question.options.duplicate()
+	question_options.shuffle()
+	
+	for option in question_options:
 		lines.append("- %s" % option.replace("\"", "'"))
 		lines.append("\t=> END")
 	var question_resource = DialogueManager.create_resource_from_text("\n".join(lines))

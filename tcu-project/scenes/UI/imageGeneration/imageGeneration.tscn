@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://uyaovchdnc0c"]
+
+[ext_resource type="Script" uid="uid://dds1bn71n5mvo" path="res://scripts/fileScripts/imageGenerator.gd" id="1_b8ccc"]
+[ext_resource type="Texture2D" uid="uid://crghoked4gr4n" path="res://textures/UI/Logos/game_logo_white.png" id="3_68k50"]
+[ext_resource type="Texture2D" uid="uid://b2gd3bq1rv4ny" path="res://textures/UI/Logos/certificate.png" id="3_q2lta"]
+
+[node name="ImageGeneration" type="Control" unique_id=1514495231 node_paths=PackedStringArray("viewport", "title_label", "score_label", "passed_label")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_b8ccc")
+viewport = NodePath("SubViewportContainer/SubViewport")
+title_label = NodePath("SubViewportContainer/SubViewport/MainContainer/VBoxContainer/VBoxContainer/TitleLabel")
+score_label = NodePath("SubViewportContainer/SubViewport/MainContainer/VBoxContainer/VBoxContainer/ScoreLabel")
+passed_label = NodePath("SubViewportContainer/SubViewport/MainContainer/VBoxContainer/VBoxContainer/PassedLabel")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=982435938]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1503115527]
+handle_input_locally = false
+size = Vector2i(800, 600)
+render_target_update_mode = 4
+
+[node name="Background" type="ColorRect" parent="SubViewportContainer/SubViewport" unique_id=939690902]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.14901961, 0.07450981, 0.105882354, 1)
+
+[node name="CertificateFrame" type="TextureRect" parent="SubViewportContainer/SubViewport" unique_id=2108816802]
+modulate = Color(0.08499307, 0.033968784, 0.055337235, 1)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_q2lta")
+
+[node name="MainContainer" type="MarginContainer" parent="SubViewportContainer/SubViewport" unique_id=1422965462]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 100
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SubViewportContainer/SubViewport/MainContainer" unique_id=585072963]
+custom_minimum_size = Vector2(450, 0)
+layout_mode = 2
+theme_override_constants/separation = 45
+
+[node name="Logo" type="TextureRect" parent="SubViewportContainer/SubViewport/MainContainer/VBoxContainer" unique_id=478766484]
+modulate = Color(0.08499307, 0.033968784, 0.055337235, 1)
+custom_minimum_size = Vector2(0, 154.355)
+layout_mode = 2
+texture = ExtResource("3_68k50")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SubViewportContainer/SubViewport/MainContainer/VBoxContainer" unique_id=229905620]
+layout_mode = 2
+
+[node name="TitleLabel" type="RichTextLabel" parent="SubViewportContainer/SubViewport/MainContainer/VBoxContainer/VBoxContainer" unique_id=1140217779]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 32
+text = "CONGRATULATIONS ISAAC VARGAS!"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="ScoreLabel" type="RichTextLabel" parent="SubViewportContainer/SubViewport/MainContainer/VBoxContainer/VBoxContainer" unique_id=249961568]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 32
+text = "YOU SCORED 35 / 41"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="PassedLabel" type="RichTextLabel" parent="SubViewportContainer/SubViewport/MainContainer/VBoxContainer/VBoxContainer" unique_id=1566734752]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 32
+text = "YOU PASSED THE QUIZ"
+fit_content = true
+horizontal_alignment = 1

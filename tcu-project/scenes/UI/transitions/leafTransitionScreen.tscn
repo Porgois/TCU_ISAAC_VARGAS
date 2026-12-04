@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://q4krignufs15"]
+
+[ext_resource type="Shader" uid="uid://cw214mf2lyidq" path="res://shaders/cutout_transition.gdshader" id="1_t7wuf"]
+[ext_resource type="Texture2D" uid="uid://ddfqgy2nooqnw" path="res://textures/UI/Transitions/leaf_cutout_transition.png" id="2_3lilb"]
+[ext_resource type="Script" uid="uid://cyypyqfjwckrb" path="res://scripts/globals/transitionManager.gd" id="3_3lilb"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a1edn"]
+shader = ExtResource("1_t7wuf")
+shader_parameter/mask = ExtResource("2_3lilb")
+shader_parameter/scale = 0.0
+
+[sub_resource type="Animation" id="Animation_ppsc2"]
+resource_name = "FadeFromBlack"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material:shader_parameter/scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_t7wuf"]
+resource_name = "FadeToBlack"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material:shader_parameter/scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="Animation" id="Animation_3lilb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material:shader_parameter/scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ppsc2"]
+_data = {
+&"FadeFromBlack": SubResource("Animation_ppsc2"),
+&"FadeToBlack": SubResource("Animation_t7wuf"),
+&"RESET": SubResource("Animation_3lilb")
+}
+
+[node name="Transition" type="CanvasLayer" unique_id=780998527 node_paths=PackedStringArray("transition_screen", "animation_player")]
+layer = 500
+script = ExtResource("3_3lilb")
+transition_screen = NodePath("LeafTransitionScreen")
+animation_player = NodePath("TransitionAnimator")
+
+[node name="LeafTransitionScreen" type="ColorRect" parent="." unique_id=1406893306]
+z_index = 4096
+material = SubResource("ShaderMaterial_a1edn")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="TransitionAnimator" type="AnimationPlayer" parent="." unique_id=788228120]
+root_node = NodePath("../LeafTransitionScreen")
+libraries/ = SubResource("AnimationLibrary_ppsc2")

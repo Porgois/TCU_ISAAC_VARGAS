@@ -2,10 +2,12 @@
 
 [ext_resource type="Script" uid="uid://slct6ryrql7m" path="res://scripts/uiScripts/customQuiz/customQuizItem.gd" id="1_ndg0j"]
 [ext_resource type="Theme" uid="uid://uoiby3l5h8v" path="res://themes/default_theme.tres" id="2_cae4u"]
+[ext_resource type="StyleBox" uid="uid://c5j5om8vfddfa" path="res://themes/styleBox/style_box_button_normal.tres" id="4_cae4u"]
 [ext_resource type="PackedScene" uid="uid://bguexmf7cdabl" path="res://scenes/ui/generalButton.tscn" id="4_mmmnl"]
+[ext_resource type="StyleBox" uid="uid://elf4tadal66n" path="res://themes/styleBox/style_box_button_hover.tres" id="5_dkyaa"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nb76o"]
-bg_color = Color(0.14117648, 0.08235294, 0.15294118, 0.7254902)
+bg_color = Color(0.20392157, 0.10980392, 0.15294118, 1)
 corner_radius_top_left = 35
 corner_radius_top_right = 35
 corner_radius_bottom_right = 35
@@ -53,6 +55,8 @@ mouse_filter = 2
 [node name="EditButton" parent="MarginContainer/ButtonContainer" unique_id=362318287 instance=ExtResource("4_mmmnl")]
 layout_mode = 2
 size_flags_horizontal = 1
+theme_override_styles/normal = ExtResource("4_cae4u")
+theme_override_styles/hover = ExtResource("5_dkyaa")
 
 [node name="ButtonLabel" parent="MarginContainer/ButtonContainer/EditButton" index="0" unique_id=1101348109]
 text = "Edit
@@ -61,6 +65,8 @@ text = "Edit
 [node name="DeleteButton" parent="MarginContainer/ButtonContainer" unique_id=1415411737 instance=ExtResource("4_mmmnl")]
 layout_mode = 2
 size_flags_horizontal = 1
+theme_override_styles/normal = ExtResource("4_cae4u")
+theme_override_styles/hover = ExtResource("5_dkyaa")
 
 [node name="ButtonLabel" parent="MarginContainer/ButtonContainer/DeleteButton" index="0" unique_id=1101348109]
 text = "X
@@ -74,6 +80,7 @@ mouse_filter = 2
 custom_minimum_size = Vector2(35, 20)
 layout_mode = 2
 theme = ExtResource("2_cae4u")
+theme_override_colors/default_color = Color(0.9098039, 0.75686276, 0, 1)
 theme_override_font_sizes/normal_font_size = 24
 text = "1."
 horizontal_alignment = 1

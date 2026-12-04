@@ -7,6 +7,7 @@ extends Resource
 
 @export_range(0.4, 3.5, 0.1) var voice_pitch : float = 1.4
 @export var teacher_dialogue : DialogueResource
+@export var tutorial_dialogue : DialogueResource
 @export var potential_dialogues : Array[DialogueResource]
 @export var positive_responses : Array[String] = []
 @export var negative_responses : Array[String] = []

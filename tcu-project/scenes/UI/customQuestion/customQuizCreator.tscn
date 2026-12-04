@@ -4,7 +4,10 @@
 [ext_resource type="Theme" uid="uid://uoiby3l5h8v" path="res://themes/default_theme.tres" id="2_daqpn"]
 [ext_resource type="PackedScene" uid="uid://cwdiacjdnrmmd" path="res://scenes/ui/customQuestion/questionItems/customQuestionItem.tscn" id="3_fosxa"]
 [ext_resource type="Script" uid="uid://cims2j86e22sk" path="res://scripts/uiScripts/generalButton.gd" id="4_daqpn"]
+[ext_resource type="Script" uid="uid://bkoeuv5l4ek8h" path="res://scripts/uiScripts/scrollContainer.gd" id="4_g1c4r"]
 [ext_resource type="StyleBox" uid="uid://37y4uxpv7nuu" path="res://themes/default_style_box_line.tres" id="5_fosxa"]
+[ext_resource type="AudioStream" uid="uid://b025tl4jby13w" path="res://audio/ui/button_hovered.wav" id="7_ai4it"]
+[ext_resource type="AudioStream" uid="uid://hqq5g867tfg4" path="res://audio/ui/button_clicked.wav" id="8_16oay"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_r3xux"]
 
@@ -23,7 +26,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_lnrtv")
 total_question_label = NodePath("MarginContainer/GeneralContainer/QuestionCount&Button/TotalQuestions")
-creator_container = NodePath("MarginContainer/GeneralContainer/ScrollContainer/CreatorContainer")
+creator_container = NodePath("MarginContainer/GeneralContainer/ScrollContainer/MarginContainer/CreatorContainer")
 quiz_name_text = NodePath("MarginContainer/GeneralContainer/QuizTitle")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=957883085]
@@ -33,7 +36,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.25490198, 0.11372549, 0.19215687, 1)
+color = Color(0.22352941, 0.12156863, 0.16862746, 1)
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=322169514]
 layout_mode = 1
@@ -50,6 +53,15 @@ theme_override_constants/margin_bottom = 32
 [node name="GeneralContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1609367851]
 layout_mode = 2
 theme_override_constants/separation = 10
+
+[node name="ModalTitle" type="RichTextLabel" parent="MarginContainer/GeneralContainer" unique_id=1448909572]
+layout_mode = 2
+mouse_filter = 2
+theme = ExtResource("2_daqpn")
+theme_override_font_sizes/normal_font_size = 40
+text = "New Quiz"
+fit_content = true
+horizontal_alignment = 1
 
 [node name="TitlePrompt" type="RichTextLabel" parent="MarginContainer/GeneralContainer" unique_id=823142426]
 layout_mode = 2
@@ -89,8 +101,11 @@ custom_minimum_size = Vector2(0, 30)
 custom_maximum_size = Vector2(48.905, -1)
 layout_mode = 2
 size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
 theme = ExtResource("2_daqpn")
 script = ExtResource("4_daqpn")
+hover_sound = ExtResource("7_ai4it")
+click_sound = ExtResource("8_16oay")
 button_label = NodePath("ButtonLabel")
 
 [node name="ButtonLabel" type="RichTextLabel" parent="MarginContainer/GeneralContainer/QuestionCount&Button/NewButton" unique_id=701504317]
@@ -120,13 +135,20 @@ size_flags_vertical = 3
 theme = ExtResource("2_daqpn")
 theme_override_styles/panel = SubResource("StyleBoxEmpty_vimvy")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_p33t8")
+script = ExtResource("4_g1c4r")
 
-[node name="CreatorContainer" type="VBoxContainer" parent="MarginContainer/GeneralContainer/ScrollContainer" unique_id=163675209]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/GeneralContainer/ScrollContainer" unique_id=1738310163]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_right = 32
+
+[node name="CreatorContainer" type="VBoxContainer" parent="MarginContainer/GeneralContainer/ScrollContainer/MarginContainer" unique_id=163675209]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 20
 
-[node name="CustomQuestionItem" parent="MarginContainer/GeneralContainer/ScrollContainer/CreatorContainer" unique_id=246808537 instance=ExtResource("3_fosxa")]
+[node name="CustomQuestionItem" parent="MarginContainer/GeneralContainer/ScrollContainer/MarginContainer/CreatorContainer" unique_id=246808537 instance=ExtResource("3_fosxa")]
 layout_mode = 2
 
 [node name="HSeparator" type="HSeparator" parent="MarginContainer/GeneralContainer" unique_id=577906236]
@@ -145,8 +167,11 @@ theme_override_constants/separation = 20
 custom_minimum_size = Vector2(0, 35)
 layout_mode = 2
 size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
 theme = ExtResource("2_daqpn")
 script = ExtResource("4_daqpn")
+hover_sound = ExtResource("7_ai4it")
+click_sound = ExtResource("8_16oay")
 button_label = NodePath("ButtonLabel")
 
 [node name="ButtonLabel" type="RichTextLabel" parent="MarginContainer/GeneralContainer/Buttons/SaveButton" unique_id=1017116264]
@@ -174,8 +199,11 @@ vertical_alignment = 1
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
 theme = ExtResource("2_daqpn")
 script = ExtResource("4_daqpn")
+hover_sound = ExtResource("7_ai4it")
+click_sound = ExtResource("8_16oay")
 button_label = NodePath("ButtonLabel")
 
 [node name="ButtonLabel" type="RichTextLabel" parent="MarginContainer/GeneralContainer/Buttons/CancelButton" unique_id=1855106194]

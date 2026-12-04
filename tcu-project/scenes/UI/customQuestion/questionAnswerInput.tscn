@@ -5,8 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://dr78uqw86ko8t" path="res://scenes/ui/customQuestion/questionTextInput.tscn" id="2_m36ni"]
 
 [node name="QuestionAnswer" type="HBoxContainer" unique_id=68155071 node_paths=PackedStringArray("delete_button", "question_input", "correct_check")]
+custom_minimum_size = Vector2(0, 67)
 offset_right = 528.0
-offset_bottom = 55.0
+offset_bottom = 67.0
 size_flags_vertical = 3
 script = ExtResource("1_ghjbj")
 is_deletable = false
@@ -17,11 +18,15 @@ correct_check = NodePath("correctCheck")
 [node name="QuestionInput" parent="." unique_id=491828673 instance=ExtResource("2_m36ni")]
 layout_mode = 2
 
+[node name="QuestionNumber" parent="QuestionInput" index="0" unique_id=1143470968]
+theme_override_colors/default_color = Color(0.9098039, 0.75686276, 0, 1)
+
 [node name="correctCheck" type="CheckBox" parent="." unique_id=1918676512]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+mouse_default_cursor_shape = 2
 
 [node name="deleteButton" type="Button" parent="." unique_id=1341111823]
 modulate = Color(1, 1, 1, 0)
@@ -30,6 +35,7 @@ layout_mode = 2
 size_flags_vertical = 4
 focus_mode = 0
 mouse_filter = 2
+mouse_default_cursor_shape = 2
 theme = ExtResource("1_0b7fh")
 theme_override_font_sizes/font_size = 15
 text = "X"

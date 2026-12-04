@@ -1,0 +1,16 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://bcg3ipepx4qas"
+
+[deps]
+
+source_file="res://csvImports/customQuizzes/Delete later - Copy - Copy.csv"
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

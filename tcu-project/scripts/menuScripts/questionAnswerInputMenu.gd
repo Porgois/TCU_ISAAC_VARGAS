@@ -12,7 +12,8 @@ var current_answer_count : int = 0
 # First answer already created
 func _ready() -> void:
 	addAnswerInputItem(false) # Not deletable (at least one answer)
-	external_add_button.pressed.connect(addAnswerInputItem)
+	if external_add_button != null:
+		external_add_button.pressed.connect(addAnswerInputItem)
 
 #region COUNT
 

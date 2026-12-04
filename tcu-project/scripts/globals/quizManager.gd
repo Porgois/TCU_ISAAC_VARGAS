@@ -3,29 +3,41 @@ extends Node
 
 signal quiz_completed(score: int, total: int)
 
+#region SCENES
 var input_prompt_scene: PackedScene = preload("res://scenes/ui/NamePrompter.tscn")
 var question_prompter_scene: PackedScene = preload("res://scenes/ui/generalPrompter.tscn")
 var match_environment_scene: PackedScene = preload("res://scenes/ui/matchUI/matchEnvironment.tscn")
 var results_screen_scene : PackedScene = preload("res://scenes/ui/resultSummaryScreen/resultsScreen.tscn")
+const image_generation_scene : PackedScene = preload("res://scenes/ui/imageGeneration/imageGeneration.tscn")
+#endregion
 
+#region MAIN TRACKING
 var current_quiz: Quiz = null
 var current_teacher : Teacher = null
 var current_teacher_dialogue : DialogueResource = null
+var default_quiz_path : String = "res://csvImports/templates/ExampleQuiz.csv"
+#endregion
 
+#region QUESTIONS
 var questions: Array[Question] = []
 var question_handler : QuestionHandler = null
+#endregion
 
+#region OTHER TRACKING
 var displayed_name : String = ""
 var user_name: String = ""
 var quiz_score: int = 0
 var total_score: int = 0
+#endregion
 
+#region OTHERS
 var score: int:
 	get: return quiz_score
 var total: int:
 	get: return total_score
-
+var passing_percentage : float = 0.7
 var active_balloon = null
+#endregion
 
 func _ready() -> void:
 	setDisplayedName("Teacher")
@@ -83,6 +95,8 @@ func promptInput() -> void:
 
 func resetValues():
 	setDisplayedName("Teacher")
+	current_quiz = null
+	questions = []
 
 func setQuiz(quiz: Quiz) -> void:
 	current_quiz = quiz
@@ -100,17 +114,20 @@ func getQuizName() -> String:
 		return "ExampleQuiz"
 
 # Starts a quiz, asking all its questions using the separate "presentQuestion" method
-func startQuiz(csv_path: String = "") -> void:
+func startQuiz(csv_path: String = "", randomize_order : bool = true) -> void:
 	resetScore()
 
 	if current_quiz != null:
-		questions = current_quiz.questions
+		questions = current_quiz.questions.duplicate()  # copy, so the quiz's own order is untouched
 	else:
 		var reader := FileReader.new()
 		questions = reader.loadCSVQuestions(csv_path)
-
+	
+	# Set score and potentially shuffle questions
 	total_score = questions.size()
-
+	if randomize_order:
+		questions.shuffle()
+	
 	for question in questions:
 		var result := await presentQuestion(question)
 		if result.correct:
@@ -119,7 +136,8 @@ func startQuiz(csv_path: String = "") -> void:
 	quiz_completed.emit(quiz_score, total_score)
 
 func goToMenu() -> void:
-	get_tree().change_scene_to_file("res://scenes/Menus/MainMenu.tscn")
+	resetValues() # Reset teacher and question values
+	TransitionManager.change_scene("res://scenes/Menus/MainMenu.tscn")
 
 func showResultsScreen() -> void:
 	# Instantiate result screen scene and fill with summaryItems
@@ -132,12 +150,17 @@ func showResultsScreen() -> void:
 	result_screen.queue_free()
 
 func showCompletionImage() -> void:
-	var img_generator := ImageGenerator.new()
+	var img_generator : ImageGenerator = image_generation_scene.instantiate()
 	get_tree().current_scene.add_child(img_generator)
-	await img_generator.createImage("Congratulations ", str(quiz_score))
+	await img_generator.createImage("CONGRATULATIONS ", str(quiz_score))
 	img_generator.queue_free()
 
 func loadQuizInFile(quiz_location : String = ""):
+	# Clear current quiz in the event it exists
+	if current_quiz:
+		print("CURRENT QUIZ NAME: ", current_quiz.quiz_name)
+		current_quiz = null
+		
 	var file_reader : FileReader = FileReader.new()
 	file_reader.loadFile(quiz_location, get_tree(), false)
 	
@@ -163,7 +186,7 @@ func askQuestion(question_index: int = 0, reaction_mode : ExpressionHandler.Reac
 	if question_index < 0 or question_index >= questions.size():
 		printerr("[QUIZ MANAGER] askQuestion: index %d out of range (0-%d)" % [question_index, questions.size() - 1])
 		return null
-
+	
 	return await presentQuestion(questions[question_index], reaction_mode)
 
 # Ask a question of a random index (random question)
@@ -178,7 +201,7 @@ func presentQuestion(question : Question, reaction_mode : ExpressionHandler.Reac
 	question.was_answered_correctly = result.correct
 	
 	# Triggers the expression and tells us whether to show feedback
-	if not Global.expression_handler.reactToResult(reaction_mode, result.correct):
+	if not ExpressionGlobal.expression_handler.reactToResult(reaction_mode, result.correct):
 		return result  # Skip feedback dialogue entirely
 	
 	var teacher_resource : TeacherResource = current_teacher.teacher_resource
@@ -202,6 +225,12 @@ func getQuestionResultValue(question_index : float = 0) -> bool:
 #endregion
 
 #region SCORE
+
+func determinePass() -> bool:
+	var percentage : float = float(quiz_score) / float(total_score)
+	
+	var result : bool = percentage >= passing_percentage
+	return result
 
 func getScore() -> int:
 	return quiz_score

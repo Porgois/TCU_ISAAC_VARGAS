@@ -47,19 +47,23 @@ size_flags_vertical = 3
 mouse_filter = 2
 theme_override_constants/separation = 15
 
-[node name="AnswersLabel" type="RichTextLabel" parent="AnswersSection" unique_id=1292177288]
+[node name="AnswerPromptContainer" type="HBoxContainer" parent="AnswersSection" unique_id=121861993]
 layout_mode = 2
+size_flags_vertical = 0
+
+[node name="AnswersLabel" type="RichTextLabel" parent="AnswersSection/AnswerPromptContainer" unique_id=2146545449]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 0
 theme_override_font_sizes/normal_font_size = 24
 text = "Answers"
 fit_content = true
+vertical_alignment = 1
 
 [node name="QuestionAnswerMenu" parent="AnswersSection" unique_id=1829706107 instance=ExtResource("3_ga782")]
 layout_mode = 2
 size_flags_vertical = 3
 mouse_filter = 2
-
-[node name="Button" parent="AnswersSection/QuestionAnswerMenu" index="1" unique_id=1358210461]
-visible = false
 
 [editable path="QuestionSection/QuestionInput"]
 [editable path="AnswersSection/QuestionAnswerMenu"]

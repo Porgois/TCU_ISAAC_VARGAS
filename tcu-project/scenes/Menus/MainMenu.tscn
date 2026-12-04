@@ -2,7 +2,56 @@
 
 [ext_resource type="Script" uid="uid://7p50xsiy2teg" path="res://scripts/menuScripts/mainMenu.gd" id="1_bqojv"]
 [ext_resource type="Theme" uid="uid://uoiby3l5h8v" path="res://themes/default_theme.tres" id="2_ldf1p"]
+[ext_resource type="Texture2D" uid="uid://c6joafuw0rh5w" path="res://textures/UI/Logos/game_logo_darker_shadow.png" id="3_tyyoy"]
 [ext_resource type="PackedScene" uid="uid://bguexmf7cdabl" path="res://scenes/ui/generalButton.tscn" id="4_tyyoy"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sg45d"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ri62u"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mje6j"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_a7hjn"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tyyoy"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_p0il0"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cty7a"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_147xw"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_41ciy"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_krskw"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_727om"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_il8nq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_p4qar"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yihd2"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ukshc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bc7me"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cnovr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_h1ryq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lffep"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5gmvy"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2trkh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yt4ys"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gpmqb"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xdrf4"]
 
 [node name="MainMenu" type="Control" unique_id=730716012]
 layout_mode = 3
@@ -20,22 +69,25 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.25490198, 0.11372549, 0.19215687, 1)
+color = Color(0.21176471, 0.11372549, 0.15686275, 1)
 
 [node name="VersionIndicator" type="RichTextLabel" parent="." unique_id=2024704215]
-custom_minimum_size = Vector2(185, 0)
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 0
-offset_left = 903.0
-offset_top = 560.0
-offset_right = 1088.0
-offset_bottom = 584.0
+offset_left = 988.0
+offset_top = 616.0
+offset_right = 1143.0
+offset_bottom = 640.0
 size_flags_horizontal = 8
 size_flags_vertical = 8
 theme = ExtResource("2_ldf1p")
+theme_override_colors/default_color = Color(0.9098039, 0.75686276, 0.4392157, 0.41960785)
+theme_override_colors/font_shadow_color = Color(0.14117648, 0.08235294, 0.15294118, 0)
 theme_override_font_sizes/normal_font_size = 24
 text = "Version 0.75"
 fit_content = true
 scroll_active = false
+horizontal_alignment = 1
 
 [node name="RootContainer" type="MarginContainer" parent="." unique_id=2135841993]
 layout_mode = 1
@@ -51,57 +103,98 @@ theme_override_constants/margin_bottom = 64
 
 [node name="MenuItemsContainer" type="VBoxContainer" parent="RootContainer" unique_id=1217883061]
 layout_mode = 2
-theme_override_constants/separation = 40
+size_flags_horizontal = 4
+theme_override_constants/separation = 20
 
-[node name="StartMenu" type="RichTextLabel" parent="RootContainer/MenuItemsContainer" unique_id=62788444]
+[node name="Logo" type="TextureRect" parent="RootContainer/MenuItemsContainer" unique_id=1555394132]
+texture_filter = 1
+custom_minimum_size = Vector2(0, 315)
 layout_mode = 2
-theme = ExtResource("2_ldf1p")
-theme_override_font_sizes/normal_font_size = 40
-text = "PROMPTWOOD"
-fit_content = true
-scroll_active = false
+texture = ExtResource("3_tyyoy")
+expand_mode = 3
+stretch_mode = 5
 
 [node name="Start" parent="RootContainer/MenuItemsContainer" unique_id=362318287 instance=ExtResource("4_tyyoy")]
-custom_minimum_size = Vector2(150, 40)
+custom_minimum_size = Vector2(95, 40)
 layout_mode = 2
-size_flags_horizontal = 2
+size_flags_horizontal = 6
+theme_override_colors/font_color = Color(0.1764706, 0.07058824, 0.12941177, 1)
+theme_override_colors/font_hover_color = Color(0.9098039, 0.75686276, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxEmpty_sg45d")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ri62u")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_mje6j")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_a7hjn")
+changes_font_color = true
 
 [node name="ButtonLabel" parent="RootContainer/MenuItemsContainer/Start" index="0" unique_id=1101348109]
+theme_override_colors/default_color = Color(0.15452334, 0.05868598, 0.11197462, 1)
+theme_override_colors/font_selected_color = Color(0, 0, 0, 0)
+theme_override_font_sizes/normal_font_size = 30
 text = "Start
 "
 
 [node name="Tutorial" parent="RootContainer/MenuItemsContainer" unique_id=1920287806 instance=ExtResource("4_tyyoy")]
-custom_minimum_size = Vector2(125, 40)
+custom_minimum_size = Vector2(130, 40)
 layout_mode = 2
-size_flags_horizontal = 2
+size_flags_horizontal = 6
+theme_override_styles/normal = SubResource("StyleBoxEmpty_tyyoy")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_p0il0")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_cty7a")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_147xw")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_41ciy")
+changes_font_color = true
 
 [node name="ButtonLabel" parent="RootContainer/MenuItemsContainer/Tutorial" index="0" unique_id=1101348109]
+theme_override_font_sizes/normal_font_size = 30
 text = "Tutorial
 "
 
 [node name="Load" parent="RootContainer/MenuItemsContainer" unique_id=375991740 instance=ExtResource("4_tyyoy")]
-custom_minimum_size = Vector2(125, 40)
+custom_minimum_size = Vector2(95, 40)
 layout_mode = 2
-size_flags_horizontal = 2
+size_flags_horizontal = 6
+theme_override_styles/normal = SubResource("StyleBoxEmpty_krskw")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_727om")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_il8nq")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_p4qar")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_yihd2")
+changes_font_color = true
 
 [node name="ButtonLabel" parent="RootContainer/MenuItemsContainer/Load" index="0" unique_id=1101348109]
+theme_override_font_sizes/normal_font_size = 30
 text = "Load"
 
 [node name="Create" parent="RootContainer/MenuItemsContainer" unique_id=701114252 instance=ExtResource("4_tyyoy")]
-custom_minimum_size = Vector2(125, 40)
+custom_minimum_size = Vector2(110, 40)
 layout_mode = 2
-size_flags_horizontal = 2
+size_flags_horizontal = 6
+theme_override_styles/normal = SubResource("StyleBoxEmpty_ukshc")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_bc7me")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_cnovr")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_h1ryq")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_lffep")
+changes_font_color = true
 
 [node name="ButtonLabel" parent="RootContainer/MenuItemsContainer/Create" index="0" unique_id=1101348109]
-text = "Create
+offset_left = 1.0
+offset_right = 0.0
+theme_override_font_sizes/normal_font_size = 30
+text = "Custom
 "
 
 [node name="Exit" parent="RootContainer/MenuItemsContainer" unique_id=611182587 instance=ExtResource("4_tyyoy")]
-custom_minimum_size = Vector2(125, 40)
 layout_mode = 2
-size_flags_horizontal = 2
+size_flags_horizontal = 6
+size_flags_vertical = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5gmvy")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_2trkh")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_yt4ys")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_gpmqb")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_xdrf4")
+changes_font_color = true
 
 [node name="ButtonLabel" parent="RootContainer/MenuItemsContainer/Exit" index="0" unique_id=1101348109]
+theme_override_font_sizes/normal_font_size = 30
 text = "Exit
 "
 

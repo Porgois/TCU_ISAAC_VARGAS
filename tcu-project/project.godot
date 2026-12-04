@@ -21,6 +21,13 @@ Global="*uid://binqwxkdd3id7"
 QuizManager="*uid://dg0q8m8o5at7q"
 DialogueManager="*uid://c3rodes2l3gxb"
 ConfirmationModal="*uid://c1g7bc5kwcudy"
+TeacherGlobal="*uid://t1g70sxtcoga"
+CursorManager="*uid://cjbmp5epysvmu"
+TransitionManager="*uid://q4krignufs15"
+AudioManager="*uid://bq1lwilqfpa30"
+CharacterVoice="*uid://b7aqet7cjewpd"
+PlayerVoice="*uid://b7aqet7cjewpd"
+ExpressionGlobal="*uid://d34xky76h87pi"
 
 [dialogue_manager]
 
@@ -30,7 +37,7 @@ runtime/balloon_path="res://scenes/ui/dialogueBaloon/balloon.tscn"
 
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
-mouse_cursor/custom_image="uid://cfpagjgcb8xwq"
+mouse_cursor/custom_image="uid://8ker1sla57l0"
 
 [editor_plugins]
 
